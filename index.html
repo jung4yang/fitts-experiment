@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fitts' Law Pointing Experiment</title>
+<title>Mouse vs. Hand Pointing Study</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-
 :root{--bg:#f3f5f9;--card:#fff;--ink:#16202f;--mut:#5d6879;--line:#dde2ea;--ac:#2f5bea;--ac2:#e8eefe;--or:#f59e0b;--rd:#e11d48;--gr:#12a150;--grbg:#e7f6ee;--warn:#fff6e5}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -55,79 +54,77 @@ label.f{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
 .chip.on{background:var(--grbg);color:var(--gr)}
 .tips{font-size:14px;color:var(--mut);margin:12px 0 0;padding-left:18px}
 .order{display:flex;gap:10px;align-items:center;margin:18px 0;flex-wrap:wrap}
+.lang{display:flex;justify-content:flex-end;gap:4px;margin:0 0 12px}.lang button{min-height:36px;padding:6px 14px;font-size:14px;background:#e6e9ef;color:var(--mut);border-radius:99px}.lang button.on{background:var(--ink);color:#fff}
 .order div{flex:1;min-width:160px;border-radius:12px;padding:16px;background:var(--bg)} .order b{font-size:18px;display:block}
 @media(max-width:640px){.facts,.row2,.demo,.cam{grid-template-columns:1fr}.demo canvas{margin:0 auto}}
 </style>
 <main id="intro" class="wrap">
-  <ol class="steps" id="steps"><li>동의</li><li>기본 정보</li><li>과제 설명</li><li>카메라 확인</li><li>시작</li></ol>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="ko">한국어</button><button data-lang="en">English</button></div>
+  <ol class="steps" id="steps"><li data-k="st0"></li><li data-k="st1"></li><li data-k="st2"></li><li data-k="st3"></li><li data-k="st4"></li></ol>
 
   <section class="card" data-step="0">
-    <h1>마우스와 손 포인팅 비교 실험</h1>
-    <p>화면에 나타나는 원을 <b>마우스</b>와 <b>웹캠으로 인식한 손가락</b>으로 각각 선택하는 실험입니다. 두 방식이 얼마나 빠르고 정확한지 비교합니다.</p>
-    <div class="facts">
-      <div><b>약 10분</b><span>설명 포함 전체 시간</span></div>
-      <div><b>2가지 방식</b><span>마우스, 손 포인팅</span></div>
-      <div><b>영상 저장 없음</b><span>시간·위치 기록만 저장</span></div>
-    </div>
-    <p class="mut">저장되는 정보는 참가자 코드, 나이·성별·주 사용 손, 각 시행의 선택 시간과 오류입니다. 이름이나 카메라 영상은 저장하지 않습니다. 언제든 창을 닫아 중단할 수 있으며, 중단한 기록은 저장되지 않습니다.</p>
-    <label class="consent"><input type="checkbox" id="agree"> 위 내용을 읽었으며 실험 참여와 기록 저장에 동의합니다.</label>
-    <div class="nav"><span></span><button id="n0" disabled>다음</button></div>
+    <h1 data-k="s0_h"></h1>
+    <p data-k="s0_p"></p>
+    <div class="facts"><div data-k="f1"></div><div data-k="f2"></div><div data-k="f3"></div></div>
+    <p class="mut" data-k="s0_data"></p>
+    <label class="consent"><input type="checkbox" id="agree"> <span data-k="consent"></span></label>
+    <div class="nav"><span></span><button id="n0" data-k="next" disabled></button></div>
   </section>
 
   <section class="card" data-step="1" hidden>
-    <h1>기본 정보</h1>
-    <p class="mut">결과 분석에만 쓰입니다.</p>
-    <label class="f" for="pid">참가자 코드</label>
-    <input id="pid" placeholder="예: P01" autocomplete="off">
+    <h1 data-k="s1_h"></h1>
+    <p class="mut" data-k="s1_p"></p>
+    <label class="f" for="pid" data-k="l_pid"></label>
+    <input id="pid" autocomplete="off">
     <div class="row2">
-      <div><label class="f" for="age">나이</label><input id="age" type="number" min="10" max="99" inputmode="numeric"></div>
-      <div><label class="f" for="gender">성별</label><select id="gender"><option value="">선택</option><option>여성</option><option>남성</option><option>응답 안 함</option></select></div>
+      <div><label class="f" for="age" data-k="l_age"></label><input id="age" type="number" min="10" max="99" inputmode="numeric"></div>
+      <div><label class="f" for="gender" data-k="l_gender"></label><select id="gender"><option value="" data-k="g_none"></option><option value="female" data-k="g_f"></option><option value="male" data-k="g_m"></option><option value="na" data-k="g_na"></option></select></div>
     </div>
-    <label class="f">주로 쓰는 손</label>
-    <div class="seg"><label><input type="radio" name="hand" value="right">오른손</label><label><input type="radio" name="hand" value="left">왼손</label></div>
-    <label class="f">입력 장치</label>
-    <div class="seg"><label><input type="radio" name="dev" value="mouse">마우스를 연결했어요</label><label><input type="radio" name="dev" value="touchpad">터치패드만 있어요</label></div>
-    <div id="padNote" class="note" hidden>이 실험은 <b>마우스</b>가 필요합니다. 마우스를 연결한 뒤 다시 선택해 주세요.</div>
-    <div class="nav"><button class="ghost" data-back>이전</button><button id="n1" disabled>다음</button></div>
+    <label class="f" data-k="l_hand"></label>
+    <div class="seg"><label><input type="radio" name="hand" value="right"><span data-k="h_r"></span></label><label><input type="radio" name="hand" value="left"><span data-k="h_l"></span></label></div>
+    <label class="f" data-k="l_dev"></label>
+    <div class="seg"><label><input type="radio" name="dev" value="mouse"><span data-k="d_m"></span></label><label><input type="radio" name="dev" value="touchpad"><span data-k="d_t"></span></label></div>
+    <div id="padNote" class="note" data-k="padNote" hidden></div>
+    <div class="nav"><button class="ghost" data-back data-k="back"></button><button id="n1" data-k="next" disabled></button></div>
   </section>
 
   <section class="card" data-step="2" hidden>
-    <h1>이렇게 진행돼요</h1>
+    <h1 data-k="s2_h"></h1>
     <div class="demo">
       <canvas id="democv" width="520" height="520"></canvas>
       <ul class="rules">
-        <li><span class="dot" style="background:var(--or)"></span><b>주황색 원</b>을 먼저 선택하면 세트가 시작돼요.</li>
-        <li><span class="dot" style="background:var(--ac)"></span>그다음 <b>파란 원</b>이 맞은편으로 옮겨 다녀요. 9번 선택하면 한 세트 끝.</li>
-        <li><span class="dot" style="background:var(--gr)"></span><b>빠르고 정확하게.</b> 둘 다 중요해요. 빗나가도 멈추지 말고 계속하세요.</li>
-        <li><span class="dot" style="background:#c4c9d4"></span>세트 사이 화면에서는 편하게 쉬어도 돼요.</li>
+        <li><span class="dot" style="background:var(--or)"></span><span data-k="r1"></span></li>
+        <li><span class="dot" style="background:var(--ac)"></span><span data-k="r2"></span></li>
+        <li><span class="dot" style="background:var(--gr)"></span><span data-k="r3"></span></li>
+        <li><span class="dot" style="background:#c4c9d4"></span><span data-k="r4"></span></li>
       </ul>
     </div>
-    <p class="mut" style="margin-top:18px">방식마다 연습 후 원의 크기와 거리가 다른 <b>4세트</b>를 합니다. 손 포인팅은 클릭 대신 <b>검지 끝을 원 위에 0.4초 머무르면</b> 선택됩니다.</p>
-    <div class="nav"><button class="ghost" data-back>이전</button><button id="n2">다음</button></div>
+    <p class="mut" style="margin-top:18px" data-k="s2_p"></p>
+    <div class="nav"><button class="ghost" data-back data-k="back"></button><button id="n2" data-k="next"></button></div>
   </section>
 
   <section class="card" data-step="3" hidden>
-    <h1>카메라로 손을 확인할게요</h1>
-    <p>카메라를 켠 뒤, 검지를 움직여 오른쪽 네 모서리의 원에 <b>빨간 점</b>을 한 번씩 닿게 해 보세요.</p>
-    <button id="btnCam">카메라 켜기</button>
-    <div class="chips"><span class="chip" id="cCam">카메라</span><span class="chip" id="cHand">손 인식</span><span class="chip" id="cCal">네 모서리 0/4</span></div>
+    <h1 data-k="s3_h"></h1>
+    <p data-k="s3_p"></p>
+    <button id="btnCam"></button>
+    <div class="chips"><span class="chip" id="cCam"></span><span class="chip" id="cHand"></span><span class="chip" id="cCal"></span></div>
     <div class="cam">
-      <figure><canvas id="bigcam" width="320" height="240"></canvas><figcaption>카메라 화면 (거울 모드). 파란 상자 안에서 손을 움직이면 돼요.</figcaption></figure>
-      <figure><canvas id="calcv" width="320" height="320"></canvas><figcaption>실험 화면에서 빨간 점이 움직일 범위</figcaption></figure>
+      <figure><canvas id="bigcam" width="320" height="240"></canvas><figcaption data-k="cap1"></figcaption></figure>
+      <figure><canvas id="calcv" width="320" height="320"></canvas><figcaption data-k="cap2"></figcaption></figure>
     </div>
-    <ul class="tips"><li>밝은 곳에서, 화면과 50~70cm 떨어져 앉으세요.</li><li>손바닥이 화면을 향하게 하고, 검지를 펴세요.</li><li>점이 끝까지 안 가면 손을 조금 더 크게 움직이거나 몸을 약간 뒤로 빼세요.</li></ul>
+    <ul class="tips"><li data-k="tip1"></li><li data-k="tip2"></li><li data-k="tip3"></li></ul>
     <div id="camErr" class="note" hidden></div>
-    <div class="nav"><button class="ghost" data-back>이전</button><button id="n3" disabled>다음</button></div>
+    <div class="nav"><button class="ghost" data-back data-k="back"></button><button id="n3" data-k="next" disabled></button></div>
   </section>
 
   <section class="card" data-step="4" hidden>
-    <h1>준비됐어요</h1>
-    <p>아래 순서로 진행합니다. 각 부분 앞에 연습이 있어요.</p>
+    <h1 data-k="s4_h"></h1>
+    <p data-k="s4_p"></p>
     <div class="order" id="orderBox"></div>
-    <p class="mut">진행 중에는 다른 창을 열지 마세요. 마치면 결과가 자동으로 저장됩니다.</p>
-    <div class="nav"><button class="ghost" data-back>이전</button><button id="btnStart">실험 시작</button></div>
+    <p class="mut" data-k="s4_note"></p>
+    <div class="nav"><button class="ghost" data-back data-k="back"></button><button id="btnStart" data-k="start"></button></div>
   </section>
-  <p class="mut" id="testNote" style="text-align:center;margin-top:16px" hidden>테스트 모드: 손 방식을 마우스로 대신하며, 기록에 test로 표시됩니다.</p>
+  <p class="mut" id="testNote" style="text-align:center;margin-top:16px" data-k="testNote" hidden></p>
 </main>
 
 <!-- ===================== 실험 화면 ===================== -->
@@ -154,12 +151,12 @@ label.f{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
 <!-- ===================== 종료 ===================== -->
 <section id="done" class="wrap" hidden>
   <div class="card">
-    <h1>수고하셨습니다!</h1>
-    <p>실험이 모두 끝났어요. 참여해 주셔서 감사합니다.</p>
-    <div id="saveBox" class="note">결과를 저장하는 중…</div>
-    <div id="saveFail" hidden style="margin-top:12px"><button id="btnRetry">다시 저장</button> <button class="sec" id="btnCsv">CSV 파일로 받기</button>
-      <p class="mut" style="margin-top:10px">저장이 계속 안 되면 CSV 파일을 받아 실험 진행자에게 보내 주세요.</p></div>
-    <h2 style="margin-top:26px">내 결과</h2>
+    <h1 data-k="done_h"></h1>
+    <p data-k="done_p"></p>
+    <div id="saveBox" class="note"></div>
+    <div id="saveFail" hidden style="margin-top:12px"><button id="btnRetry" data-k="retry"></button> <button class="sec" id="btnCsv" data-k="csv"></button>
+      <p class="mut" style="margin-top:10px" data-k="savehelp"></p></div>
+    <h2 style="margin-top:26px" data-k="mine_h"></h2>
     <div id="mine"></div>
   </div>
 </section>
@@ -199,6 +196,7 @@ td button{min-height:32px;padding:5px 10px;font-size:13px}
       <b style="font-size:14px">새 참가자</b>
       <input id="nextPid" aria-label="참가자 코드">
       <button id="btnLink">원격용 링크 복사</button>
+      <button class="sec" id="btnLinkEn">영어 링크 복사</button>
       <button class="sec" id="btnHere">이 컴퓨터에서 시작</button>
       <span id="linkMsg" class="mut"></span>
       <span style="flex:1"></span>
@@ -214,10 +212,10 @@ td button{min-height:32px;padding:5px 10px;font-size:13px}
 <script>
 {
 'use strict';
-/* ========== 설정: Supabase 값을 여기에 붙여넣기 ========== */
-const SUPABASE_URL = 'https://tjcwlyzlvsilqnsixaep.supabase.co';        // 예: https://abcdxyz.supabase.co
-const SUPABASE_KEY = 'sb_publishable_E3Hjxg6Dm2ScFo4sDH2V1Q_Vx-YtTEv';        // anon public (publishable) 키
-/* ========================================================= */
+/* ========== 설정: Supabase 값 ========== */
+const SUPABASE_URL = 'https://tjcwlyzlvsilqnsixaep.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_E3Hjxg6Dm2ScFo4sDH2V1Q_Vx-YtTEv';
+/* ======================================= */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const Q = new URLSearchParams(location.search);
@@ -229,7 +227,6 @@ const PRACTICE = {D:300,W:80};
 const MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 const COLS = ['participant','order','method','block_no','D','W','ID','trial','from_idx','target_idx','dist_actual','mt_total_ms','mt_entry_ms','dwell_ms','mt_adj_ms','misses','exits','error','end_x','end_y','target_x','target_y','path_px','canvas_scale','test'];
-const NAME = {mouse:'마우스', hand:'손 포인팅'};
 
 const cv = $('#cv'), ctx = cv.getContext('2d'), video = $('#cam');
 const S = { pid:'', order:['mouse','hand'], orderName:'', rows:[], info:{}, handReady:TEST, landmarker:null,
@@ -243,6 +240,113 @@ const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 const clamp01 = v => Math.max(0,Math.min(1,v));
 const lsSet = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
 
+/* ---------- 언어 (한국어 / English) ---------- */
+const L = {
+ko: {
+  st0:'동의', st1:'기본 정보', st2:'과제 설명', st3:'카메라 확인', st4:'시작', next:'다음', back:'이전', start:'실험 시작',
+  s0_h:'마우스와 손 포인팅 비교 실험',
+  s0_p:'화면에 나타나는 원을 <b>마우스</b>와 <b>웹캠으로 인식한 손가락</b>으로 각각 선택하는 실험입니다. 두 방식이 얼마나 빠르고 정확한지 비교합니다.',
+  f1:'<b>약 10분</b><span>설명 포함 전체 시간</span>', f2:'<b>2가지 방식</b><span>마우스, 손 포인팅</span>', f3:'<b>영상 저장 없음</b><span>시간·위치 기록만 저장</span>',
+  s0_data:'저장되는 정보는 참가자 코드, 나이·성별·주 사용 손, 각 시행의 선택 시간과 오류입니다. 이름이나 카메라 영상은 저장하지 않습니다. 언제든 창을 닫아 중단할 수 있으며, 중단한 기록은 저장되지 않습니다.',
+  consent:'위 내용을 읽었으며 실험 참여와 기록 저장에 동의합니다.',
+  s1_h:'기본 정보', s1_p:'결과 분석에만 쓰입니다.', l_pid:'참가자 코드', ph_pid:'예: P01', l_age:'나이', l_gender:'성별',
+  g_none:'선택', g_f:'여성', g_m:'남성', g_na:'응답 안 함', l_hand:'주로 쓰는 손', h_r:'오른손', h_l:'왼손',
+  l_dev:'입력 장치', d_m:'마우스를 연결했어요', d_t:'터치패드만 있어요',
+  padNote:'이 실험은 <b>마우스</b>가 필요합니다. 마우스를 연결한 뒤 다시 선택해 주세요.',
+  s2_h:'이렇게 진행돼요',
+  r1:'<b>주황색 원</b>을 먼저 선택하면 세트가 시작돼요.',
+  r2:'그다음 <b>파란 원</b>이 맞은편으로 옮겨 다녀요. 9번 선택하면 한 세트 끝.',
+  r3:'<b>빠르고 정확하게.</b> 둘 다 중요해요. 빗나가도 멈추지 말고 계속하세요.',
+  r4:'세트 사이 화면에서는 편하게 쉬어도 돼요.',
+  s2_p:'방식마다 연습 후 원의 크기와 거리가 다른 <b>4세트</b>를 합니다. 손 포인팅은 클릭 대신 <b>검지 끝을 원 위에 0.4초 머무르면</b> 선택됩니다.',
+  s3_h:'카메라로 손을 확인할게요',
+  s3_p:'카메라를 켠 뒤, 검지를 움직여 오른쪽 네 모서리의 원에 <b>빨간 점</b>을 한 번씩 닿게 해 보세요.',
+  cap1:'카메라 화면 (거울 모드). 파란 상자 안에서 손을 움직이면 돼요.', cap2:'실험 화면에서 빨간 점이 움직일 범위',
+  tip1:'밝은 곳에서, 화면과 50~70cm 떨어져 앉으세요.', tip2:'손바닥이 화면을 향하게 하고, 검지를 펴세요.',
+  tip3:'점이 끝까지 안 가면 손을 조금 더 크게 움직이거나 몸을 약간 뒤로 빼세요.',
+  s4_h:'준비됐어요', s4_p:'아래 순서로 진행합니다. 각 부분 앞에 연습이 있어요.',
+  s4_note:'진행 중에는 다른 창을 열지 마세요. 마치면 결과가 자동으로 저장됩니다.',
+  testNote:'테스트 모드: 손 방식을 마우스로 대신하며, 기록에 test로 표시됩니다.',
+  done_h:'수고하셨습니다!', done_p:'실험이 모두 끝났어요. 참여해 주셔서 감사합니다.',
+  retry:'다시 저장', csv:'CSV 파일로 받기', savehelp:'저장이 계속 안 되면 CSV 파일을 받아 실험 진행자에게 보내 주세요.', mine_h:'내 결과',
+  cam_on:'카메라 켜기', cam_loading:'손 인식 모델 불러오는 중…', cam_perm:'카메라 권한을 허용해 주세요…', cam_ready:'카메라 켜짐', cam_retry:'카메라 다시 켜기',
+  chip_cam:'카메라', chip_hand:'손 인식', chip_hand_ok:'손 인식됨', chip_cal:'네 모서리 {0}/4', test_cam:'테스트 모드: 카메라 생략',
+  err_perm:'카메라 권한이 거부됐어요. 주소창 왼쪽의 자물쇠(사이트 설정)에서 카메라를 "허용"으로 바꾼 뒤 다시 눌러 주세요.',
+  err_load:'손 인식을 불러오지 못했어요. 인터넷 연결을 확인하고 크롬에서 열어 주세요.',
+  mouse:'마우스', hand:'손 포인팅', part:'{0}부', order_sub:'연습 {0}세트 + 본 실험 4세트',
+  practice:'연습', set:'세트 {0}/4', hud_m:'주황색 원을 클릭하세요', hud_h:'주황색 원에 점을 올려 두세요',
+  space:'<span class="key">스페이스바</span>를 눌러도 됩니다', b_start:'시작', b_prac:'연습 시작', b_cont:'계속',
+  hs_ok:'✔ 손이 보여요', hs_no:'✘ 손이 안 보여요', lost:'손이 카메라에 보이지 않아요',
+  intro_mouse:'<h1>마우스로 선택하기</h1><p><b style="color:#f59e0b">주황색 원</b>을 클릭하면 시작해요. 이어서 <b style="color:#2f5bea">파란 원</b>을 <b>빠르고 정확하게</b> 클릭하세요.</p>',
+  intro_hand:'<h1>손가락으로 선택하기</h1><p>검지 끝이 화면의 <b style="color:#e11d48">빨간 점</b>을 움직여요. 원 위에 점을 올리고 <b>초록 테두리가 다 찰 때까지(0.4초)</b> 머무르면 선택돼요.</p><p class="mut">손 인식: <b id="hs">…</b></p>',
+  prac_tag:'{0}부 · 연습 {1}/{2}', prac2:'<h1>한 번 더 연습해요</h1><p>손 포인팅에 익숙해지기 위한 연습이에요.</p>', prac_note:'연습은 기록되지 않아요.',
+  main_h:'본 실험 {0} / 4', main_first:'이제부터 기록돼요. 준비되면 시작하세요.', main_rest:'잠시 쉬어도 괜찮아요. 준비되면 시작하세요.',
+  half:'<h1>1부 끝! 절반 왔어요</h1><p>다음은 <b>{0}</b>입니다. 손목을 잠깐 풀고 시작하세요.</p>',
+  saving:'결과를 저장하는 중…', no_server:'저장 서버가 설정되지 않았어요. CSV 파일로 받아 주세요.',
+  saved:'✓ 결과가 저장됐어요. 이제 창을 닫으셔도 됩니다.', save_fail:'저장에 실패했어요. 인터넷 연결을 확인하고 "다시 저장"을 눌러 주세요.',
+  th_m:'방식', th_mt:'평균 선택 시간', th_err:'오류율', mine_note:'손 포인팅 시간은 머무름 0.4초를 뺀 값이에요.'
+},
+en: {
+  st0:'Consent', st1:'About you', st2:'The task', st3:'Camera check', st4:'Start', next:'Next', back:'Back', start:'Start experiment',
+  s0_h:'Mouse vs. Hand Pointing Study',
+  s0_p:'You will select circles on the screen in two ways: with a <b>mouse</b>, and with your <b>finger tracked by the webcam</b>. We compare how fast and accurate each method is.',
+  f1:'<b>About 10 min</b><span>including instructions</span>', f2:'<b>2 methods</b><span>mouse and hand pointing</span>', f3:'<b>No video saved</b><span>only timing and position data</span>',
+  s0_data:'We record your participant code, age, gender, dominant hand, and the time and errors for each selection. Your name and camera video are never saved. You can stop at any time by closing the window; incomplete sessions are not saved.',
+  consent:'I have read the information above and agree to take part and have my data recorded.',
+  s1_h:'About you', s1_p:'Used only for the analysis.', l_pid:'Participant code', ph_pid:'e.g. P01', l_age:'Age', l_gender:'Gender',
+  g_none:'Select', g_f:'Female', g_m:'Male', g_na:'Prefer not to say', l_hand:'Dominant hand', h_r:'Right', h_l:'Left',
+  l_dev:'Input device', d_m:'I have a mouse connected', d_t:'I only have a touchpad',
+  padNote:'This study needs a <b>mouse</b>. Please connect one and select again.',
+  s2_h:'How it works',
+  r1:'Select the <b>orange circle</b> first to start a set.',
+  r2:'Then a <b>blue circle</b> jumps across the ring. Nine selections finish a set.',
+  r3:'<b>Be fast and accurate</b> — both matter. If you miss, just keep going.',
+  r4:'Feel free to rest on the screen between sets.',
+  s2_p:'For each method you do a practice set, then <b>4 sets</b> with different circle sizes and distances. With hand pointing there is no click: <b>hold your fingertip on the circle for 0.4 s</b> to select it.',
+  s3_h:'Let’s check your hand on camera',
+  s3_p:'Turn on the camera, then move your index finger so the <b>red dot</b> touches each of the four corner circles on the right once.',
+  cap1:'Camera view (mirrored). Move your hand inside the blue box.', cap2:'The area the red dot covers in the task',
+  tip1:'Sit in a bright place, 50–70 cm from the screen.', tip2:'Face your palm toward the screen and point your index finger.',
+  tip3:'If the dot doesn’t reach the corners, move your hand a bit wider or lean back slightly.',
+  s4_h:'You’re ready', s4_p:'You will go in this order. Each part starts with practice.',
+  s4_note:'Please don’t switch windows during the task. Results are saved automatically at the end.',
+  testNote:'Test mode: hand pointing is replaced by the mouse and the data is marked as test.',
+  done_h:'All done — thank you!', done_p:'The experiment is complete. Thank you for taking part.',
+  retry:'Save again', csv:'Download CSV', savehelp:'If saving keeps failing, download the CSV and send it to the researcher.', mine_h:'Your results',
+  cam_on:'Turn on camera', cam_loading:'Loading hand tracking…', cam_perm:'Please allow camera access…', cam_ready:'Camera on', cam_retry:'Try camera again',
+  chip_cam:'Camera', chip_hand:'Hand', chip_hand_ok:'Hand detected', chip_cal:'Corners {0}/4', test_cam:'Test mode: camera skipped',
+  err_perm:'Camera access was blocked. Click the lock icon left of the address bar, set Camera to "Allow", then try again.',
+  err_load:'Hand tracking could not load. Check your internet connection and use Chrome.',
+  mouse:'Mouse', hand:'Hand pointing', part:'Part {0}', order_sub:'{0} practice + 4 sets',
+  practice:'Practice', set:'Set {0}/4', hud_m:'Click the orange circle', hud_h:'Hold the dot on the orange circle',
+  space:'or press <span class="key">Space</span>', b_start:'Start', b_prac:'Start practice', b_cont:'Continue',
+  hs_ok:'✔ Hand visible', hs_no:'✘ Hand not visible', lost:'Your hand is not visible to the camera',
+  intro_mouse:'<h1>Select with the mouse</h1><p>Click the <b style="color:#f59e0b">orange circle</b> to begin, then click each <b style="color:#2f5bea">blue circle</b> <b>as quickly and accurately as you can</b>.</p>',
+  intro_hand:'<h1>Select with your finger</h1><p>Your fingertip moves the <b style="color:#e11d48">red dot</b>. Hold the dot on a circle <b>until the green ring fills (0.4 s)</b> to select it.</p><p class="mut">Hand tracking: <b id="hs">…</b></p>',
+  prac_tag:'Part {0} · Practice {1}/{2}', prac2:'<h1>One more practice</h1><p>An extra round to get used to hand pointing.</p>', prac_note:'Practice is not recorded.',
+  main_h:'Set {0} of 4', main_first:'Recording starts now. Begin when you’re ready.', main_rest:'Take a short break if you like. Begin when you’re ready.',
+  half:'<h1>Part 1 done — halfway there!</h1><p>Next up: <b>{0}</b>. Loosen your wrist, then continue.</p>',
+  saving:'Saving your results…', no_server:'No storage server is set up. Please download the CSV.',
+  saved:'✓ Your results are saved. You can close this window now.', save_fail:'Saving failed. Check your internet connection and press "Save again".',
+  th_m:'Method', th_mt:'Average selection time', th_err:'Error rate', mine_note:'Hand pointing time excludes the 0.4 s hold.'
+}};
+let LANG = (Q.get('lang')==='en') ? 'en' : 'ko';
+const t = (k, ...a) => (L[LANG][k] ?? L.ko[k] ?? k).replace(/\{(\d)\}/g, (_,i) => a[i]);
+const NAME = { get mouse(){ return t('mouse'); }, get hand(){ return t('hand'); } };
+function setLang(l){
+  LANG = l; document.documentElement.lang = l;
+  $$('[data-k]').forEach(el => el.innerHTML = t(el.dataset.k));
+  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang===l));
+  $('#pid').placeholder = t('ph_pid');
+  const btn = $('#btnCam');
+  if(TEST) btn.textContent = t('test_cam'); else if(S.handReady) btn.textContent = t('cam_ready'); else if(!btn.disabled) btn.textContent = t('cam_on');
+  $('#cCam').textContent = S.handReady && !TEST ? t('cam_ready') : t('chip_cam');
+  $('#cHand').textContent = t('chip_hand'); $('#cCal').textContent = t('chip_cal', 0);
+  if(step===4) renderOrder();
+  S.info.lang = l;
+}
+$$('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
 /* ---------- 결과 요약 (참가자·관리자 공용) ---------- */
 function summarize(rows){
   const out = {};
@@ -254,7 +358,7 @@ function summarize(rows){
   }
   return out;
 }
-const toCsv = rows => '﻿' + COLS.join(',') + '\n' + rows.map(r=>COLS.map(c=>r[c]??'').join(',')).join('\n');
+const toCsv = rows => '\uFEFF' + COLS.join(',') + '\n' + rows.map(r=>COLS.map(c=>r[c]??'').join(',')).join('\n');
 function download(name, text){
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
   a.download=name; document.body.appendChild(a); a.click(); a.remove();
@@ -327,36 +431,35 @@ function updateCal(){
   if(step!==3) return;
   if(P.seen) CORNERS.forEach(([x,y],i) => { if(Math.hypot(P.x-x,P.y-y) < 70) S.corners[i] = 1; });
   const n = S.corners.reduce((a,b)=>a+b,0);
-  $('#cHand').className = 'chip' + (P.seen ? ' on' : ''); $('#cHand').textContent = P.seen ? '손 인식됨' : '손 인식';
-  $('#cCal').className = 'chip' + (n===4 ? ' on' : ''); $('#cCal').textContent = `네 모서리 ${n}/4`;
+  $('#cHand').className = 'chip' + (P.seen ? ' on' : ''); $('#cHand').textContent = P.seen ? t('chip_hand_ok') : t('chip_hand');
+  $('#cCal').className = 'chip' + (n===4 ? ' on' : ''); $('#cCal').textContent = t('chip_cal', n);
   $('#n3').disabled = !(TEST || (S.handReady && n===4));
   drawCal();
 }
 async function initHand(){
   const btn = $('#btnCam'), err = $('#camErr'); btn.disabled = true; err.hidden = true;
   try{
-    btn.textContent = '손 인식 모델 불러오는 중…';
+    btn.textContent = t('cam_loading');
     let vision = null, lastErr = null;
     for (const u of [MP_BASE, MP_BASE+'/vision_bundle.mjs']) { try{ vision = await import(u); break; }catch(e){ lastErr = e; } }
     if(!vision) throw lastErr;
     const fileset = await vision.FilesetResolver.forVisionTasks(MP_BASE+'/wasm');
     const make = delegate => vision.HandLandmarker.createFromOptions(fileset,{ baseOptions:{modelAssetPath:MODEL,delegate}, runningMode:'VIDEO', numHands:1 });
     try{ S.landmarker = await make('GPU'); } catch(e){ S.landmarker = await make('CPU'); }
-    btn.textContent = '카메라 권한을 허용해 주세요…';
+    btn.textContent = t('cam_perm');
     const stream = await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
     video.srcObject = stream; await video.play();
     const st = stream.getVideoTracks()[0].getSettings(); S.info.camera = `${st.width||'?'}x${st.height||'?'}@${Math.round(st.frameRate||0)}`;
-    S.handReady = true; btn.textContent = '카메라 켜짐'; $('#cCam').className = 'chip on'; $('#cCam').textContent = '카메라 켜짐';
+    S.handReady = true; btn.textContent = t('cam_ready'); $('#cCam').className = 'chip on'; $('#cCam').textContent = t('cam_ready');
   }catch(e){
-    console.error(e); S.handReady = false; btn.disabled = false; btn.textContent = '카메라 다시 켜기';
+    console.error(e); S.handReady = false; btn.disabled = false; btn.textContent = t('cam_retry');
     err.hidden = false;
-    err.textContent = (e && e.name==='NotAllowedError') ? '카메라 권한이 거부됐어요. 주소창 왼쪽의 자물쇠(사이트 설정)에서 카메라를 "허용"으로 바꾼 뒤 다시 눌러 주세요.'
-      : '손 인식을 불러오지 못했어요. 인터넷 연결을 확인하고 크롬에서 열어 주세요. (' + (e && e.message ? e.message : e) + ')';
+    err.textContent = (e && e.name==='NotAllowedError') ? t('err_perm') : t('err_load') + ' (' + (e && e.message ? e.message : e) + ')';
   }
 }
 $('#btnCam').onclick = initHand;
 $('#n3').onclick = () => go(4);
-if(TEST){ $('#btnCam').disabled = true; $('#btnCam').textContent = '테스트 모드: 카메라 생략'; $('#n3').disabled = false; $('#testNote').hidden = false; }
+if(TEST){ $('#btnCam').disabled = true; $('#btnCam').textContent = t('test_cam'); $('#n3').disabled = false; $('#testNote').hidden = false; }
 
 // 4. 순서
 function computeOrder(){
@@ -366,7 +469,7 @@ function computeOrder(){
 }
 function renderOrder(){
   computeOrder();
-  $('#orderBox').innerHTML = S.order.map((m,i) => `<div><span class="mut">${i+1}부</span><b>${NAME[m]}</b><span class="mut">연습 ${m==='hand'?2:1}세트 + 본 실험 4세트</span></div>`).join('<span class="mut">→</span>');
+  $('#orderBox').innerHTML = S.order.map((m,i) => `<div><span class="mut">${t('part',i+1)}</span><b>${NAME[m]}</b><span class="mut">${t('order_sub', m==='hand'?2:1)}</span></div>`).join('<span class="mut">→</span>');
 }
 
 /* ====================================================================
@@ -408,10 +511,10 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   if(S.spaceCb){ const f = S.spaceCb; S.spaceCb = null; $('#overlay').hidden = true; f(); }
 });
-function ask(html, btn='시작'){
+function ask(html, btn=t('b_start')){
   return new Promise(res => {
     const o = $('#overlay');
-    o.innerHTML = html + `<p style="margin-top:18px"><button id="ovBtn">${btn}</button></p><p class="mut"><span class="key">스페이스바</span>를 눌러도 됩니다</p>`;
+    o.innerHTML = html + `<p style="margin-top:18px"><button id="ovBtn">${btn}</button></p><p class="mut">${t('space')}</p>`;
     o.hidden = false; S.spaceCb = res;
     $('#ovBtn').onclick = () => { if(S.spaceCb){ S.spaceCb = null; o.hidden = true; res(); } };
   });
@@ -427,8 +530,8 @@ window.addEventListener('mousemove', e => {
 cv.addEventListener('mousedown', e => {
   if(!B || B.method!=='mouse' || (B.phase!=='start'&&B.phase!=='run')) return;
   const r = cv.getBoundingClientRect(), x = (e.clientX-r.left)*LW/r.width, y = (e.clientY-r.top)*LW/r.height;
-  const t = B.pos[B.activeIdx], now = performance.now();
-  if(Math.hypot(x-t.x,y-t.y) <= B.combo.W/2) onSelect(now,x,y);
+  const tg = B.pos[B.activeIdx], now = performance.now();
+  if(Math.hypot(x-tg.x,y-tg.y) <= B.combo.W/2) onSelect(now,x,y);
   else if(B.phase==='run'){ B.misses++; B.flash = {t:now,ok:false,x,y}; }
 });
 
@@ -445,9 +548,9 @@ function updateHud(){
   const bar = $('#bar'); bar.innerHTML = Array.from({length:8},(_,i)=>`<i class="${i<S.blocksDone?'d':(B&&!B.practice&&i===S.blocksDone?'c':'')}"></i>`).join('');
   if(!B){ $('#hud').textContent = ''; return; }
   const part = S.order.indexOf(B.method)+1;
-  const blk = B.practice ? '연습' : `세트 ${B.blockNo}/4`;
-  const tr = B.phase==='start' ? (B.method==='mouse' ? '주황색 원을 클릭하세요' : '주황색 원에 점을 올려 두세요') : `${B.trialNo}/${N}`;
-  $('#hud').textContent = `${part}부 ${NAME[B.method]} · ${blk} · ${tr}`;
+  const blk = B.practice ? t('practice') : t('set', B.blockNo);
+  const tr = B.phase==='start' ? (B.method==='mouse' ? t('hud_m') : t('hud_h')) : `${B.trialNo}/${N}`;
+  $('#hud').textContent = `${t('part',part)} ${NAME[B.method]} · ${blk} · ${tr}`;
 }
 function onSelect(now, ex, ey){
   if(B.phase==='start'){ B.phase='run'; B.trialNo=1; B.activeIdx=SEQ[1]; beginTrial(now); B.flash={t:now,ok:true,x:ex,y:ey}; updateHud(); return; }
@@ -471,7 +574,7 @@ function tick(now){
   pollHand(now);
   updateCal();
   if(B && (B.phase==='start'||B.phase==='run')){
-    const t = B.pos[B.activeIdx], inside = P.seen && Math.hypot(P.x-t.x,P.y-t.y) <= B.combo.W/2;
+    const tg = B.pos[B.activeIdx], inside = P.seen && Math.hypot(P.x-tg.x,P.y-tg.y) <= B.combo.W/2;
     if(B.phase==='run'){ if(B.lastP) B.path += Math.hypot(P.x-B.lastP.x,P.y-B.lastP.y); B.lastP = {x:P.x,y:P.y}; if(inside && B.tEnter===null) B.tEnter = now; }
     if(B.method==='hand'){
       if(inside){ if(B.dwellStart===null) B.dwellStart = now; if(now-B.dwellStart>=CFG.dwell){ B.dwellStart = null; onSelect(now,P.x,P.y); } }
@@ -479,7 +582,7 @@ function tick(now){
     }
   }
   S.lostSince = (S.method==='hand' && !P.seen) ? (S.lostSince ?? now) : null;
-  const hs = document.getElementById('hs'); if(hs) hs.textContent = P.seen ? '✔ 손이 보여요' : '✘ 손이 안 보여요';
+  const hs = document.getElementById('hs'); if(hs) hs.textContent = P.seen ? t('hs_ok') : t('hs_no');
   draw(now);
   requestAnimationFrame(tick);
 }
@@ -500,34 +603,31 @@ function draw(now){
   if(B.method==='hand'){
     ctx.beginPath(); ctx.arc(P.x,P.y,8,0,7); ctx.fillStyle = P.seen?'#e11d48':'#98a2b3'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
     if(S.lostSince!==null && now-S.lostSince>500){
-      ctx.fillStyle = 'rgba(22,32,47,.85)'; ctx.beginPath(); ctx.roundRect(LW/2-150,18,300,44,10); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = '600 17px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('손이 카메라에 보이지 않아요', LW/2, 46);
+      ctx.fillStyle = 'rgba(22,32,47,.85)'; ctx.beginPath(); ctx.roundRect(LW/2-190,18,380,44,10); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '600 17px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(t('lost'), LW/2, 46);
     }
   }
 }
 requestAnimationFrame(tick);
 
-const INTRO = {
-  mouse: `<h1>마우스로 선택하기</h1><p><b style="color:#f59e0b">주황색 원</b>을 클릭하면 시작해요. 이어서 <b style="color:#2f5bea">파란 원</b>을 <b>빠르고 정확하게</b> 클릭하세요.</p>`,
-  hand:  `<h1>손가락으로 선택하기</h1><p>검지 끝이 화면의 <b style="color:#e11d48">빨간 점</b>을 움직여요. 원 위에 점을 올리고 <b>초록 테두리가 다 찰 때까지(0.4초)</b> 머무르면 선택돼요.</p><p class="mut">손 인식: <b id="hs">…</b></p>`
-};
+const INTRO = { get mouse(){ return t('intro_mouse'); }, get hand(){ return t('intro_hand'); } };
 async function runExperiment(){
-  $('#intro').hidden = true; $('#stage').hidden = false; fit(); updateHud();
+  $('#intro').hidden = true; $('#stage').hidden = false; fit(); updateHud(); S.info.lang = LANG;
   for(const [pi,method] of S.order.entries()){
     S.method = method;
     const showCam = method==='hand' && !TEST;
     $('#camwrap').style.display = showCam ? 'block' : 'none'; S.preview = showCam ? $('#camview') : null;
     const nPrac = method==='hand' ? 2 : 1;
     for(let p=0;p<nPrac;p++){
-      await ask(`<span class="tag">${pi+1}부 · 연습 ${p+1}/${nPrac}</span>` + (p===0 ? INTRO[method] : `<h1>한 번 더 연습해요</h1><p>손 포인팅에 익숙해지기 위한 연습이에요.</p>`) + '<p class="mut">연습은 기록되지 않아요.</p>', '연습 시작');
+      await ask(`<span class="tag">${t('prac_tag',pi+1,p+1,nPrac)}</span>` + (p===0 ? INTRO[method] : t('prac2')) + `<p class="mut">${t('prac_note')}</p>`, t('b_prac'));
       await runBlock(method, PRACTICE, true, 0);
     }
     const combos = shuffle(COMBOS.slice());
     for(let i=0;i<combos.length;i++){
-      await ask(`<span class="tag">${pi+1}부 · ${NAME[method]}</span><h1>본 실험 ${i+1} / 4</h1><p>${i===0 ? '이제부터 기록돼요. ' : '잠시 쉬어도 괜찮아요. '}준비되면 시작하세요.</p>`);
+      await ask(`<span class="tag">${t('part',pi+1)} · ${NAME[method]}</span><h1>${t('main_h',i+1)}</h1><p>${i===0 ? t('main_first') : t('main_rest')}</p>`);
       await runBlock(method, combos[i], false, i+1);
     }
-    if(pi===0) await ask(`<h1>1부 끝! 절반 왔어요</h1><p>다음은 <b>${NAME[S.order[1]]}</b>입니다. 손목을 잠깐 풀고 시작하세요.</p>`, '계속');
+    if(pi===0) await ask(t('half', NAME[S.order[1]]), t('b_cont'));
   }
   finish();
 }
@@ -535,28 +635,28 @@ async function runExperiment(){
 /* ---------- 저장 ---------- */
 let payload = null;
 async function save(){
-  const box = $('#saveBox'); box.className = 'note'; box.textContent = '결과를 저장하는 중…'; $('#saveFail').hidden = true;
-  if(!SUPABASE_URL || !SUPABASE_KEY){ box.textContent = '저장 서버가 설정되지 않았어요. CSV 파일로 받아 주세요.'; $('#saveFail').hidden = false; download(csvName(), toCsv(S.rows)); return; }
+  const box = $('#saveBox'); box.className = 'note'; box.textContent = t('saving'); $('#saveFail').hidden = true;
+  if(!SUPABASE_URL || !SUPABASE_KEY){ box.textContent = t('no_server'); $('#saveFail').hidden = false; download(csvName(), toCsv(S.rows)); return; }
   try{
     const r = await api('/rest/v1/sessions', { method:'POST', headers:{Prefer:'return=minimal'}, body:JSON.stringify(payload) });
     if(!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0,200));
-    box.className = 'ok'; box.textContent = '✓ 결과가 저장됐어요. 이제 창을 닫으셔도 됩니다.';
+    box.className = 'ok'; box.textContent = t('saved');
   }catch(e){
-    console.error(e); box.textContent = '저장에 실패했어요. 인터넷 연결을 확인하고 "다시 저장"을 눌러 주세요.'; $('#saveFail').hidden = false;
+    console.error(e); box.textContent = t('save_fail'); $('#saveFail').hidden = false;
   }
 }
 const csvName = () => `fitts_${S.pid}${TEST?'_TEST':''}.csv`;
 function finish(){
   S.method = null; S.preview = null; $('#stage').hidden = true; $('#camwrap').style.display = 'none'; $('#done').hidden = false;
-  try{ video.srcObject && video.srcObject.getTracks().forEach(t=>t.stop()); }catch(e){}
+  try{ video.srcObject && video.srcObject.getTracks().forEach(tr=>tr.stop()); }catch(e){}
   const sm = summarize(S.rows);
   Object.assign(S.info, { finished_at: new Date().toISOString(), screen: `${screen.width}x${screen.height}`, window: `${innerWidth}x${innerHeight}`,
     dpr: devicePixelRatio, canvas_px: Math.round(LW*S.scale), ua: navigator.userAgent, dwell: CFG.dwell, alpha: CFG.alpha });
   payload = { participant:S.pid, test:TEST, order_name:S.orderName, info:S.info, summary:sm, rows:S.rows };
   lsSet('fitts_backup_' + S.pid + '_' + Date.now(), JSON.stringify(payload));
-  $('#mine').innerHTML = `<div class="tbl"><table><tr><th>방식</th><th>평균 선택 시간</th><th>오류율</th></tr>${
+  $('#mine').innerHTML = `<div class="tbl"><table><tr><th>${t('th_m')}</th><th>${t('th_mt')}</th><th>${t('th_err')}</th></tr>${
     ['mouse','hand'].filter(m=>sm[m]).map(m=>`<tr><td>${NAME[m]}</td><td class="n">${sm[m].mt} ms</td><td class="n">${sm[m].err}%</td></tr>`).join('')}</table></div>
-    <p class="mut" style="margin-top:8px">손 포인팅 시간은 머무름 0.4초를 뺀 값이에요.</p>`;
+    <p class="mut" style="margin-top:8px">${t('mine_note')}</p>`;
   save();
 }
 $('#btnRetry').onclick = save;
@@ -565,7 +665,7 @@ $('#btnCsv').onclick = () => download(csvName(), toCsv(S.rows));
 $('#btnStart').onclick = () => {
   S.pid = $('#pid').value.trim(); computeOrder();
   S.info = { ...S.info, age:+$('#age').value, gender:$('#gender').value, hand:($('input[name=hand]:checked')||{}).value,
-             loc: Q.get('loc') || 'unknown', consent_at: S.info.consent_at || new Date().toISOString(), test: TEST };
+             loc: Q.get('loc') || 'unknown', lang: LANG, consent_at: S.info.consent_at || new Date().toISOString(), test: TEST };
   if(!S.handReady){ go(3); return; }
   runExperiment();
 };
@@ -575,7 +675,7 @@ $('#agree').addEventListener('change', () => { S.info.consent_at = new Date().to
    관리자
    ==================================================================== */
 let token = null, sessions = [];
-try{ const t = JSON.parse(sessionStorage.getItem('fitts_admin')||'null'); if(t && t.exp > Date.now()) token = t.token; }catch(e){}
+try{ const sv = JSON.parse(sessionStorage.getItem('fitts_admin')||'null'); if(sv && sv.exp > Date.now()) token = sv.token; }catch(e){}
 
 async function login(ev){
   ev.preventDefault(); const msg = $('#loginMsg');
@@ -615,7 +715,7 @@ function render(){
     return `<tr><td>${esc(new Date(s.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}</td>
       <td><b>${esc(s.participant)}</b>${s.test?'<span class="badge">테스트</span>':''}${dup}</td><td>${esc(loc[i.loc]||i.loc||'–')}</td>
       <td>${esc((s.order_name||'').replace('>',' → ').replace('mouse','마우스').replace('hand','손'))}</td>
-      <td>${esc([i.age, i.gender, i.hand==='left'?'왼손':i.hand==='right'?'오른손':''].filter(Boolean).join(' / '))}</td>
+      <td>${esc([i.age, ({female:'여성',male:'남성',na:'무응답'})[i.gender]||i.gender, i.hand==='left'?'왼손':i.hand==='right'?'오른손':'', i.lang==='en'?'EN':''].filter(Boolean).join(' / '))}</td>
       <td class="n">${esc((s.rows||[]).length)}</td><td class="n">${esc(m.mt ?? '–')}</td><td class="n">${m.err!=null?esc(m.err)+'%':'–'}</td>
       <td class="n">${esc(h.mt ?? '–')}</td><td class="n">${h.err!=null?esc(h.err)+'%':'–'}</td><td class="mut">${esc(i.canvas_px ? i.canvas_px+'px' : '')}</td>
       <td><button class="sec" data-csv="${esc(s.id)}">CSV</button> <button class="danger" data-del="${esc(s.id)}">삭제</button></td></tr>`;
@@ -634,25 +734,27 @@ $('#tb').addEventListener('click', async e => {
 const today = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`; };
 $('#btnAll').onclick = () => download(`fitts_all_${today()}.csv`, toCsv(visible().flatMap(s=>s.rows||[])));
 $('#btnInfo').onclick = () => {
-  const head = ['participant','saved_at','loc','test','order','age','gender','hand','n_trials','mouse_mt','mouse_err','hand_mt','hand_err','canvas_px','screen','camera'];
+  const head = ['participant','saved_at','loc','lang','test','order','age','gender','hand','n_trials','mouse_mt','mouse_err','hand_mt','hand_err','canvas_px','screen','camera'];
   const lines = visible().map(s => { const i = s.info||{}, m = (s.summary||{}).mouse||{}, h = (s.summary||{}).hand||{};
-    return [s.participant, s.created_at, i.loc, s.test?1:0, s.order_name, i.age, i.gender, i.hand, (s.rows||[]).length, m.mt, m.err, h.mt, h.err, i.canvas_px, i.screen, i.camera]
+    return [s.participant, s.created_at, i.loc, i.lang||'ko', s.test?1:0, s.order_name, i.age, i.gender, i.hand, (s.rows||[]).length, m.mt, m.err, h.mt, h.err, i.canvas_px, i.screen, i.camera]
       .map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(','); });
-  download(`participants_${today()}.csv`, '﻿' + head.join(',') + '\n' + lines.join('\n'));
+  download(`participants_${today()}.csv`, '\uFEFF' + head.join(',') + '\n' + lines.join('\n'));
 };
 const baseUrl = () => location.href.split(/[?#]/)[0];
 $('#nextPid').addEventListener('input', e => e.target.dataset.touched = 1);
-$('#btnLink').onclick = async () => {
-  const url = `${baseUrl()}?pid=${encodeURIComponent($('#nextPid').value.trim())}&loc=remote`;
+$('#btnLinkEn').onclick = () => copyLink('&lang=en');
+$('#btnLink').onclick = () => copyLink('');
+async function copyLink(extra){
+  const url = `${baseUrl()}?pid=${encodeURIComponent($('#nextPid').value.trim())}&loc=remote${extra}`;
   try{ await navigator.clipboard.writeText(url); $('#linkMsg').textContent = '복사됨: ' + url; }catch(e){ $('#linkMsg').textContent = url; }
-};
+}
 $('#btnHere').onclick = () => { location.href = `${baseUrl()}?pid=${encodeURIComponent($('#nextPid').value.trim())}&loc=lab`; };
 $('#btnReload').onclick = load; $('#btnLogout').onclick = logout; $('#showTest').onchange = render;
 $('#loginForm').addEventListener('submit', login);
 
 /* ---------- 시작 ---------- */
 if(ADMIN){ $('#intro').hidden = true; $('#admin').hidden = false; if(token) load(); }
-else go(0);
+else { setLang(LANG); go(0); }
 }
 </script>
 </body>
