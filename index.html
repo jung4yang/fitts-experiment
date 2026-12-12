@@ -706,7 +706,7 @@ function render(){
   const counts = {}; real.forEach(s => counts[s.participant] = (counts[s.participant]||0)+1);
   const all = real.flatMap(s => s.rows||[]), sm = summarize(all);
   const tile = (v,l) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
-  $('#tiles').innerHTML = tile(new Set(real.map(s=>s.participant)).size + '명','참가자 (테스트 제외)')
+  $('#tiles').innerHTML = tile(real.length + '명','참가자 (테스트 제외)')
     + tile(sm.mouse ? sm.mouse.mt+' ms' : '–','마우스 평균 MT') + tile(sm.hand ? sm.hand.mt+' ms' : '–','손 평균 MT')
     + tile(sm.mouse && sm.hand ? `${sm.mouse.err}% / ${sm.hand.err}%` : '–','오류율 (마우스 / 손)');
   const nums = real.map(s => parseInt(String(s.participant).replace(/\D/g,''),10)).filter(n=>n>0);
@@ -714,7 +714,7 @@ function render(){
   const loc = {remote:'원격', lab:'현장', unknown:'–'};
   $('#tb').innerHTML = list.length ? list.map(s => {
     const m = (s.summary||{}).mouse || {}, h = (s.summary||{}).hand || {}, i = s.info || {};
-    const dup = !s.test && counts[s.participant] > 1 ? '<span class="badge w">중복</span>' : '';
+    const dup = '';
     return `<tr><td>${esc(new Date(s.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}</td>
       <td><b>${esc(s.participant)}</b>${s.test?'<span class="badge">테스트</span>':''}${dup}</td><td>${esc(loc[i.loc]||i.loc||'–')}</td>
       <td>${esc((s.order_name||'').replace('>',' → ').replace('mouse','마우스').replace('hand','손'))}</td>
